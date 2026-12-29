@@ -6,6 +6,15 @@
 #include <random>
 #include <vector>
 
+// DBSCAN clustering of radar detections
+// Supports different distance metrics:
+// - Euclidean distance (position only)
+// - Position and Doppler distance
+// - Covariance-aware distance (position and Doppler with covariance)
+// Includes synthetic data generation for testing
+// Includes timing of clustering execution
+// Outputs cluster information and noise count
+
 struct RadarPoint
 {
     double x;
