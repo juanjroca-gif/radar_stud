@@ -1,5 +1,13 @@
 
+// Eigen is commonly installed in /usr/include/eigen3, but CMake/ROS may
+// add that directory to the include path. Support both layouts.
+#if __has_include(<Eigen/Dense>)
 #include <Eigen/Dense>
+#elif __has_include(<eigen3/Eigen/Dense>)
+#include <eigen3/Eigen/Dense>
+#else
+#error "Eigen/Dense not found. Install Eigen3 or add its include directory to the compiler include path."
+#endif
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -19,6 +27,22 @@ using Mat34 = Eigen::Matrix<double, 3, 4>;
 using Mat43 = Eigen::Matrix<double, 4, 3>;
 
 constexpr double PI = 3.14159265358979323846;
+
+
+//Class implementing a simple Extended Kalman Filter for radar tracking
+//Cartesian state: [px, py, vx, vy]
+//Radar measurement: [range, azimuth, range_rate]
+//Assumes constant velocity motion model and nonlinear radar measurement model
+//Uses Joseph form for covariance update to ensure numerical stability
+//Includes measurement gating based on Mahalanobis distance
+//Includes diagnostic outputs: last innovation, last gain, last NIS
+//Includes initialization from first radar measurement
+//Includes prediction step with process noise based on acceleration standard deviation
+//Includes update step with radar measurement and measurement noise covariance
+//Includes handling of invalid inputs and numerical issues
+//Includes simulation of a target with acceleration and false measurements
+//Outputs tracking results to CSV file for visualization and analysis
+//Uses Eigen library for linear algebra and random number generation for noise simulation
 
 class RadarKalmanFilter
 {
